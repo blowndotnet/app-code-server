@@ -32,7 +32,7 @@ jobs:
             "enhancement", "maintenance", "new-feature", "performance",
             "refactor"]
         run: |
-          labels="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/labels")"
+          labels="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/labels?per_page=100")"
           if ! jq --exit-status \
             'any(.[].name; IN(env.VALID | fromjson | .[]))' <<< "${labels}"; then
             echo "::error::Add one of these labels: $(jq -r 'join(", ")' <<< "${VALID}")"
