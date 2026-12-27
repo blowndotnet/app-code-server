@@ -24,7 +24,8 @@ Coder or Microsoft.
 
 1. Open "Coder VS code-server" in the app store and click the "Install" button.
    The version marked "(edge)" is a development version, meant for testing. It
-   is a separate app, with its own settings and extensions.
+   is a separate app, with its own user settings and extensions. Both open the
+   same Home Assistant configuration, including its workspace settings.
 1. Start the "Coder VS code-server" app.
 1. Check the logs of the "Coder VS code-server" app to see if everything went
    well.

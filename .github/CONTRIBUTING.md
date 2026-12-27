@@ -35,8 +35,9 @@ notes and what the next version is: `breaking-change` makes a major release,
   release.
 - To release, review the draft on the releases page and publish it. The Deploy
   workflow then publishes the image for that version, and as `latest`.
-- The [app repository][ha-apps] checks for new images every hour and opens a
-  pull request there. Merging it offers the update in Home Assistant.
+- The [app repository][ha-apps] checks for new versions every hour and opens a
+  pull request there. Merging it offers the update in Home Assistant. Rebuilding
+  the image of an existing release doesn't, so publish a new version instead.
 - For a beta, use a tag like `v8.1.0-beta.1` and mark the release as a
   pre-release. Its image is also published as `beta`.
 - Publishing or re-running an older release publishes only its version. `latest`
