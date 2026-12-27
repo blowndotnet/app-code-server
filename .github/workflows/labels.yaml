@@ -3,13 +3,38 @@ name: Sync Labels
 
 # yamllint disable-line rule:truthy
 on:
-  schedule:
-    - cron: "34 5 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - .github/labels.yaml
+      - .github/workflows/labels.yaml
   workflow_dispatch:
 
-permissions:
-  issues: write
+permissions: {}
 
 jobs:
-  workflows:
-    uses: hassio-addons/workflows/.github/workflows/labels.yaml@adec4b96071354cc44924a6ef9975ff60cf9ddd9 # v5.0.0
+  labels:
+    name: Sync labels
+    if: github.repository == 'blowndotnet/app-code-server'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: ⤵️ Check out code from GitHub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Creates or updates the listed labels. It never deletes any others.
+      - name: 🚀 Sync labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          yq --output-format=json '.' .github/labels.yaml \
+            | jq --raw-output '.[] | [.name, .color, .description] | @tsv' \
+            | while IFS=$'\t' read -r name color description; do
+                gh label create "${name}" --repo "${GITHUB_REPOSITORY}" --force \
+                  --color "${color}" --description "${description}" < /dev/null
+              done

@@ -22,5 +22,21 @@ Even better: You could submit a pull request with a fix / new feature!
    developers, or if you do not have permission to do that, you may request
    the second reviewer to merge it for you.
 
+## Labels
+
+Every pull request needs a label from the first group in
+[labels.yaml](labels.yaml). It decides where the change appears in the release
+notes and what the next version is: `breaking-change` makes a major release,
+`new-feature` a minor one, and anything else a patch.
+
+## Releases
+
+- Every merge to `main` publishes the `edge` image and updates the draft
+  release.
+- To release, review the draft on the releases page and publish it. The Deploy
+  workflow then publishes the image for that version, and as `latest`.
+- For a beta, use a tag like `v8.1.0-beta.1` and mark the release as a
+  pre-release. Its image is also published as `beta`.
+
 [github]: https://github.com/blowndotnet/app-code-server/issues
 [prs]: https://github.com/blowndotnet/app-code-server/pulls

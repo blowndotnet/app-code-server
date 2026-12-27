@@ -92,8 +92,8 @@ SOFTWARE.
 [docs]: https://github.com/blowndotnet/app-code-server/blob/main/code-server/DOCS.md
 [forum]: https://community.home-assistant.io
 [frenck]: https://github.com/frenck
-[github-actions-shield]: https://github.com/blowndotnet/app-code-server/workflows/CI/badge.svg
-[github-actions]: https://github.com/blowndotnet/app-code-server/actions
+[github-actions-shield]: https://github.com/blowndotnet/app-code-server/actions/workflows/deploy.yaml/badge.svg?branch=main
+[github-actions]: https://github.com/blowndotnet/app-code-server/actions/workflows/deploy.yaml
 [issue]: https://github.com/blowndotnet/app-code-server/issues
 [jlusky]: https://github.com/jlusky
 [license-shield]: https://img.shields.io/github/license/blowndotnet/app-code-server.svg

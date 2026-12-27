@@ -12,6 +12,28 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: pr-labels-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
-  workflows:
-    uses: hassio-addons/workflows/.github/workflows/pr-labels.yaml@adec4b96071354cc44924a6ef9975ff60cf9ddd9 # v5.0.0
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      # Release Drafter sorts the release notes by these labels
+      - name: 🏷 Verify PR has a valid label
+        env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          VALID: >-
+            ["breaking-change", "bugfix", "ci", "dependencies", "documentation",
+            "enhancement", "maintenance", "new-feature", "performance",
+            "refactor"]
+        run: |
+          if ! jq --exit-status --null-input \
+            'env.LABELS | fromjson | any(IN(env.VALID | fromjson | .[]))'; then
+            echo "::error::Add one of these labels: $(jq -r 'join(", ")' <<< "${VALID}")"
+            exit 1
+          fi
