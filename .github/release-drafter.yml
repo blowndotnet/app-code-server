@@ -1,0 +1,61 @@
+---
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+categories:
+  # Sections of the release notes
+  - title: "🚨 Breaking changes"
+    when:
+      labels:
+        - "breaking-change"
+  - title: "✨ New features"
+    when:
+      labels:
+        - "new-feature"
+  - title: "🐛 Bug fixes"
+    when:
+      labels:
+        - "bugfix"
+  - title: "🚀 Enhancements"
+    when:
+      labels:
+        - "enhancement"
+        - "performance"
+        - "refactor"
+  - title: "🧰 Maintenance"
+    when:
+      labels:
+        - "ci"
+        - "maintenance"
+  - title: "📚 Documentation"
+    when:
+      labels:
+        - "documentation"
+  - title: "⬆️ Dependency updates"
+    when:
+      labels:
+        - "dependencies"
+
+  # The next version: the highest increment any change matches wins, and a
+  # release with no breaking change or new feature is a patch release
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      labels:
+        - "breaking-change"
+  - type: "version-resolver"
+    semver-increment: "minor"
+    when:
+      labels:
+        - "new-feature"
+  - type: "version-resolver"
+    semver-increment: "patch"
+
+# Keeps a package such as @types/node in a title from becoming a mention
+change-title-escapes: "@"
+change-template: "- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)"
+
+template: |
+  ## What’s changed
+
+  $CHANGES

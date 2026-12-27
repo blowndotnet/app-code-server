@@ -6,11 +6,46 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: read
+permissions: {}
+
+concurrency:
+  group: release-drafter
+  cancel-in-progress: false
 
 jobs:
-  workflows:
-    uses: hassio-addons/workflows/.github/workflows/release-drafter.yaml@adec4b96071354cc44924a6ef9975ff60cf9ddd9 # v5.0.0
+  draft:
+    name: Draft release
+    if: github.repository == 'blowndotnet/app-code-server'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # Create and update the draft release
+      contents: write
+      # Read merged pull requests to build the release notes
+      pull-requests: read
+    steps:
+      # This fork continues from version 7.2.0 of the app it is based on. Until
+      # it has a release of its own, draft 8.0.0 with the changes since the last
+      # upstream commit it includes.
+      - name: ℹ️ Check for a first release
+        id: first
+        env:
+          FORK_POINT: 1f03c02cf71736c00b9b8ac919e3bd847fb5713d
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          released=$(gh release list --repo "${GITHUB_REPOSITORY}" \
+            --exclude-drafts --exclude-pre-releases --limit 1 \
+            --json tagName --jq length)
+          if [[ "${released}" = "0" ]]; then
+            {
+              echo "from=${FORK_POINT}"
+              echo "version=8.0.0"
+            } >> "${GITHUB_OUTPUT}"
+          fi
+      - name: 🚀 Run Release Drafter
+        uses: release-drafter/release-drafter@219950ee989b0cc9e6515de35a006bb6686309b7 # v8.0.0
+        with:
+          from: ${{ steps.first.outputs.from }}
+          version: ${{ steps.first.outputs.version }}
