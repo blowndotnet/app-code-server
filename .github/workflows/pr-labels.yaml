@@ -12,28 +12,29 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: pr-labels-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   verify:
     name: Verify
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: {}
+    permissions:
+      pull-requests: read
     steps:
-      # Release Drafter sorts the release notes by these labels
+      # Release Drafter sorts the release notes by these labels. Opening a PR with
+      # labels starts several runs at once. Each reads the current labels, so they
+      # agree, and none is cancelled, as that would show as a failed check.
       - name: 🏷 Verify PR has a valid label
         env:
-          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
           VALID: >-
             ["breaking-change", "bugfix", "ci", "dependencies", "documentation",
             "enhancement", "maintenance", "new-feature", "performance",
             "refactor"]
         run: |
-          if ! jq --exit-status --null-input \
-            'env.LABELS | fromjson | any(IN(env.VALID | fromjson | .[]))'; then
+          labels="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/labels")"
+          if ! jq --exit-status \
+            'any(.[].name; IN(env.VALID | fromjson | .[]))' <<< "${labels}"; then
             echo "::error::Add one of these labels: $(jq -r 'join(", ")' <<< "${VALID}")"
             exit 1
           fi
