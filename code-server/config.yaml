@@ -1,9 +1,9 @@
 ---
-name: Studio Code Server
+name: Coder VS code-server
 version: dev
-slug: vscode
-description: Fully featured Visual Studio Code (VSCode) experience integrated in the Home Assistant frontend
-url: https://github.com/hassio-addons/app-vscode
+slug: code-server
+description: Unofficial app running code-server, a VS Code experience in the Home Assistant frontend
+url: https://github.com/blowndotnet/app-code-server
 ingress: true
 ingress_port: 1337
 ingress_stream: true

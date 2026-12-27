@@ -1,4 +1,4 @@
-# Home Assistant Community App: Studio Code Server
+# Home Assistant App: Coder VS code-server
 
 [![GitHub Release][releases-shield]][releases]
 ![Project Stage][project-stage-shield]
@@ -8,13 +8,9 @@
 ![Project Maintenance][maintenance-shield]
 [![GitHub Activity][commits-shield]][commits]
 
-[![Sponsor Frenck via GitHub Sponsors][github-sponsors-shield]][github-sponsors]
-
-[![Support Frenck on Patreon][patreon-shield]][patreon]
-
 A VSCode experience, accessible through the browser.
 
-![Studio Code Server in the Home Assistant Frontend](images/screenshot.png)
+![Coder VS code-server in the Home Assistant Frontend](images/screenshot.png)
 
 ## About
 
@@ -27,6 +23,9 @@ The app has the Home Assistant, MDI icons and YAML extensions pre-installed
 and pre-configured right out of the box. This means that auto-completion works
 instantly, without the need for configuring anything.
 
+This is an unofficial community app. It is not affiliated with or endorsed by
+Coder or Microsoft.
+
 [:books: Read the full app documentation][docs]
 
 ## Support
@@ -35,14 +34,11 @@ Got questions?
 
 You have several options to get them answered:
 
-- The [Home Assistant Community Apps Discord chat server][discord] for app
-  support and feature requests.
+- [Open an issue here][issue] on GitHub for app support and feature requests.
 - The [Home Assistant Discord chat server][discord-ha] for general Home
   Assistant discussions and questions.
 - The Home Assistant [Community Forum][forum].
 - Join the [Reddit subreddit][reddit] in [/r/homeassistant][reddit]
-
-You could also [open an issue here][issue] on GitHub.
 
 ## Contributing
 
@@ -56,23 +52,20 @@ Thank you for being involved! :heart_eyes:
 
 ## Authors & contributors
 
-The original setup of this repository is by [Franck Nijhof][frenck].
+This app is a fork of [Studio Code Server][upstream], created by
+[Franck Nijhof][frenck] for the Home Assistant Community Apps. The fork is
+maintained by [Jon Lusky][jlusky].
 
 For a full list of all authors and contributors,
 check [the contributors' page][contributors].
-
-## We have got some Home Assistant apps for you
-
-Want more functionality for your Home Assistant instance?
-
-We have created multiple apps for Home Assistant. For a full list, check out
-our [GitHub Repository][repository].
 
 ## License
 
 MIT License
 
 Copyright (c) 2019-2026 Franck Nijhof
+
+Copyright (c) 2026 Jon Lusky
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -92,25 +85,21 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[commits-shield]: https://img.shields.io/github/commit-activity/y/hassio-addons/app-vscode.svg
-[commits]: https://github.com/hassio-addons/app-vscode/commits/main
-[contributors]: https://github.com/hassio-addons/app-vscode/graphs/contributors
+[commits-shield]: https://img.shields.io/github/commit-activity/y/blowndotnet/app-code-server.svg
+[commits]: https://github.com/blowndotnet/app-code-server/commits/main
+[contributors]: https://github.com/blowndotnet/app-code-server/graphs/contributors
 [discord-ha]: https://discord.gg/c5DvZ4e
-[discord]: https://discord.me/hassioaddons
-[docs]: https://github.com/hassio-addons/app-vscode/blob/main/vscode/DOCS.md
-[forum]: https://community.home-assistant.io/t/home-assistant-community-add-on-visual-studio-code/107863?u=frenck
+[docs]: https://github.com/blowndotnet/app-code-server/blob/main/code-server/DOCS.md
+[forum]: https://community.home-assistant.io
 [frenck]: https://github.com/frenck
-[github-actions-shield]: https://github.com/hassio-addons/app-vscode/workflows/CI/badge.svg
-[github-actions]: https://github.com/hassio-addons/app-vscode/actions
-[github-sponsors-shield]: https://frenck.dev/wp-content/uploads/2019/12/github_sponsor.png
-[github-sponsors]: https://github.com/sponsors/frenck
-[issue]: https://github.com/hassio-addons/app-vscode/issues
-[license-shield]: https://img.shields.io/github/license/hassio-addons/app-vscode.svg
+[github-actions-shield]: https://github.com/blowndotnet/app-code-server/workflows/CI/badge.svg
+[github-actions]: https://github.com/blowndotnet/app-code-server/actions
+[issue]: https://github.com/blowndotnet/app-code-server/issues
+[jlusky]: https://github.com/jlusky
+[license-shield]: https://img.shields.io/github/license/blowndotnet/app-code-server.svg
 [maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
-[patreon-shield]: https://frenck.dev/wp-content/uploads/2019/12/patreon.png
-[patreon]: https://www.patreon.com/frenck
 [project-stage-shield]: https://img.shields.io/badge/project%20stage-production%20ready-brightgreen.svg
 [reddit]: https://reddit.com/r/homeassistant
-[releases-shield]: https://img.shields.io/github/release/hassio-addons/app-vscode.svg
-[releases]: https://github.com/hassio-addons/app-vscode/releases
-[repository]: https://github.com/hassio-addons/repository
+[releases-shield]: https://img.shields.io/github/release/blowndotnet/app-code-server.svg
+[releases]: https://github.com/blowndotnet/app-code-server/releases
+[upstream]: https://github.com/hassio-addons/app-vscode
