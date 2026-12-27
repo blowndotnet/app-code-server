@@ -53,7 +53,10 @@ jobs:
             version="${GITHUB_SHA:0:7}"
           else
             # The tag becomes the app version, so only accept semantic versions
-            if ! [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-z.-]+)?$ ]]; then
+            number='(0|[1-9][0-9]*)'
+            identifier="(${number}|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)"
+            semver="^v${number}\.${number}\.${number}(-${identifier}(\.${identifier})*)?$"
+            if ! [[ "${TAG}" =~ ${semver} ]]; then
               echo "::error::Release tag must look like v1.2.3 or v1.2.3-beta.1, got '${TAG}'"
               exit 1
             fi
@@ -147,8 +150,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       packages: write
     steps:
+      - name: ⤵️ Check out code from GitHub
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: ⤵️ Download the digests
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -163,17 +171,35 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # Releases can be built at the same time, or re-run later. A release is
+      # listed before its build starts, so comparing with the list is enough. A
+      # shared concurrency group could cancel a waiting release altogether.
+      - name: ℹ️ Check for a newer release
+        id: newest
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          releases="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases?per_page=100")"
+          newest="$(bash .github/scripts/is-newest-release.sh "${TAG}" "${PRERELEASE}" <<< "${releases}")"
+          echo "newest=${newest}" >> "${GITHUB_OUTPUT}"
       - name: 🚀 Tag the multi-architecture image
         env:
           CHANNEL: ${{ needs.information.outputs.channel }}
+          NEWEST: ${{ steps.newest.outputs.newest }}
           VERSION: ${{ needs.information.outputs.version }}
         run: |
           sources=()
           for arch in amd64 aarch64; do
             sources+=("${IMAGE}@$(< "${RUNNER_TEMP}/digests/${arch}.digest")")
           done
-          docker buildx imagetools create \
-            --tag "${IMAGE}:${VERSION}" \
-            --tag "${IMAGE}:${CHANNEL}" \
-            "${sources[@]}"
+          tags=(--tag "${IMAGE}:${VERSION}")
+          if [[ "${NEWEST}" = "false" ]]; then
+            echo "::notice::A newer release exists, so ${CHANNEL} was not moved to ${VERSION}"
+          else
+            tags+=(--tag "${IMAGE}:${CHANNEL}")
+          fi
+          docker buildx imagetools create "${tags[@]}" "${sources[@]}"
           docker buildx imagetools inspect "${IMAGE}:${VERSION}"
