@@ -22,6 +22,8 @@ COPY vscode.extensions /root/vscode.extensions
 ARG BUILD_ARCH=amd64
 ARG CODE_SERVER_VERSION="v4.146.0"
 ARG HA_CLI_VERSION="6.0.0"
+# SHELL above is bash, which has brace expansion
+# hadolint ignore=SC3009
 RUN \
     apt-get update \
     \
@@ -132,6 +134,7 @@ RUN \
 COPY rootfs /
 
 # Health check
+# hadolint ignore=DL3025
 HEALTHCHECK \
     CMD curl --fail http://127.0.0.1:1337/healthz || exit 1
 
