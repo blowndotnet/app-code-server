@@ -22,11 +22,7 @@ discussions, or pull requests.**
 Instead, report them privately through GitHub's private vulnerability
 reporting:
 
-[**Report a vulnerability**](https://github.com/hassio-addons/app-vscode/security/advisories/new)
-
-If for any reason you are unable to use GitHub's private vulnerability
-reporting, you may also reach out to the maintainer by email at
-[opensource@frenck.dev](mailto:opensource@frenck.dev).
+[**Report a vulnerability**](https://github.com/blowndotnet/app-code-server/security/advisories/new)
 
 When reporting, please include as much of the following as possible:
 
@@ -70,6 +66,6 @@ The following are **not** considered security vulnerabilities in this project:
 
 ## Scope
 
-This security policy covers the Studio Code Server Home Assistant app
+This security policy covers the Coder VS code-server Home Assistant app
 published from this repository, including its container images and
 configuration.

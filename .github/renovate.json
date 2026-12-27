@@ -49,14 +49,14 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["emilast\\.LogFileHighlighter#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "emilast/vscode-logfile-highlighter"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["esbenp\\.prettier-vscode#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "prettier/prettier-vscode",
@@ -64,7 +64,7 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["ESPHome\\.esphome-vscode#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "esphome/esphome-vscode",
@@ -73,7 +73,7 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["blown\\.vscode-ha-config#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "blowndotnet/vscode-ha-config",
@@ -81,7 +81,7 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": [
         "lukas-tr\\.materialdesignicons-intellisense#(?<currentValue>.+)\\s"
       ],
@@ -91,14 +91,14 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["redhat\\.vscode-yaml#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "redhat-developer/vscode-yaml"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/vscode/vscode.extensions$/"],
+      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["usernamehw\\.errorlens#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "usernamehw/vscode-error-lens",

@@ -1,4 +1,4 @@
-# Home Assistant Community App: Studio Code Server
+# Home Assistant App: Coder VS code-server
 
 This app runs [code-server](https://github.com/coder/code-server), which
 gives you a Visual Studio Code experience straight from the browser. It allows
@@ -9,21 +9,21 @@ The app has the Home Assistant, MDI icons and YAML extensions pre-installed
 and pre-configured right out of the box. This means that auto-completion works
 instantly, without the need for configuring anything.
 
+This is an unofficial community app. It is not affiliated with or endorsed by
+Coder or Microsoft.
+
 ## Installation
 
-The installation of this app is pretty straightforward and not different in
-comparison to installing any other Home Assistant app.
+**Note**: _This app is not available from an app repository yet. Instructions for
+adding one will follow with the first release._
 
-1. Click the Home Assistant My button below to open the app on your Home
-   Assistant instance.
-
-   [![Open this app in your Home Assistant instance.][addon-badge]][addon]
+Once the app is available in your Home Assistant instance:
 
 1. Click the "Install" button to install the app.
-1. Start the "Studio Code Server" app.
-1. Check the logs of the "Studio Code Server" app to see if everything went
+1. Start the "Coder VS code-server" app.
+1. Check the logs of the "Coder VS code-server" app to see if everything went
    well.
-1. Click the "OPEN WEB UI" button to open Studio Code Server.
+1. Click the "OPEN WEB UI" button to open Coder VS code-server.
 
 ## Configuration
 
@@ -214,18 +214,17 @@ Got questions?
 
 You have several options to get them answered:
 
-- The [Home Assistant Community Apps Discord chat server][discord] for app
-  support and feature requests.
+- [Open an issue here][issue] on GitHub for app support and feature requests.
 - The [Home Assistant Discord chat server][discord-ha] for general Home
   Assistant discussions and questions.
 - The Home Assistant [Community Forum][forum].
 - Join the [Reddit subreddit][reddit] in [/r/homeassistant][reddit]
 
-You could also [open an issue here][issue] on GitHub.
-
 ## Authors & contributors
 
-The original setup of this repository is by [Franck Nijhof][frenck].
+This app is a fork of [Studio Code Server][upstream], created by
+[Franck Nijhof][frenck] for the Home Assistant Community Apps. The fork is
+maintained by [Jon Lusky][jlusky].
 
 For a full list of all authors and contributors,
 check [the contributors' page][contributors].
@@ -235,6 +234,8 @@ check [the contributors' page][contributors].
 MIT License
 
 Copyright (c) 2019-2026 Franck Nijhof
+
+Copyright (c) 2026 Jon Lusky
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -254,18 +255,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[addon-badge]: https://my.home-assistant.io/badges/supervisor_addon.svg
-[addon]: https://my.home-assistant.io/redirect/supervisor_addon/?addon=a0d7b954_vscode&repository_url=https%3A%2F%2Fgithub.com%2Fhassio-addons%2Frepository
 [code-server]: https://github.com/coder/code-server
-[contributors]: https://github.com/hassio-addons/app-vscode/graphs/contributors
+[contributors]: https://github.com/blowndotnet/app-code-server/graphs/contributors
 [debian-packages]: https://packages.debian.org
 [discord-ha]: https://discord.gg/c5DvZ4e
-[discord]: https://discord.me/hassioaddons
-[forum]: https://community.home-assistant.io/t/home-assistant-community-add-on-visual-studio-code/107863?u=frenck
+[forum]: https://community.home-assistant.io
 [frenck]: https://github.com/frenck
-[issue]: https://github.com/hassio-addons/app-vscode/issues
+[issue]: https://github.com/blowndotnet/app-code-server/issues
+[jlusky]: https://github.com/jlusky
 [open-vsx]: https://open-vsx.org
 [reddit]: https://reddit.com/r/homeassistant
-[releases]: https://github.com/hassio-addons/app-vscode/releases
+[releases]: https://github.com/blowndotnet/app-code-server/releases
 [semver]: https://semver.org/spec/v2.0.0
+[upstream]: https://github.com/hassio-addons/app-vscode
 [vscode-ha-config]: https://github.com/blowndotnet/vscode-ha-config
