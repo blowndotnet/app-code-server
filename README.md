@@ -26,6 +26,12 @@ instantly, without the need for configuring anything.
 This is an unofficial community app. It is not affiliated with or endorsed by
 Coder or Microsoft.
 
+## Installation
+
+Install it from the [Blowndotnet app repository][ha-apps]:
+
+[![Add the app repository to your Home Assistant instance.][repository-badge]][repository]
+
 [:books: Read the full app documentation][docs]
 
 ## Support
@@ -94,12 +100,15 @@ SOFTWARE.
 [frenck]: https://github.com/frenck
 [github-actions-shield]: https://github.com/blowndotnet/app-code-server/actions/workflows/deploy.yaml/badge.svg?branch=main
 [github-actions]: https://github.com/blowndotnet/app-code-server/actions/workflows/deploy.yaml
+[ha-apps]: https://github.com/blowndotnet/ha-apps
 [issue]: https://github.com/blowndotnet/app-code-server/issues
 [jlusky]: https://github.com/jlusky
 [license-shield]: https://img.shields.io/github/license/blowndotnet/app-code-server.svg
 [maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
 [project-stage-shield]: https://img.shields.io/badge/project%20stage-production%20ready-brightgreen.svg
 [reddit]: https://reddit.com/r/homeassistant
+[repository-badge]: https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg
+[repository]: https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fblowndotnet%2Fha-apps
 [releases-shield]: https://img.shields.io/github/release/blowndotnet/app-code-server.svg
 [releases]: https://github.com/blowndotnet/app-code-server/releases
 [upstream]: https://github.com/hassio-addons/app-vscode
