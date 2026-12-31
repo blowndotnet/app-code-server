@@ -96,6 +96,7 @@
     }
   },
   "update.mode": "none",
+  "workbench.colorTheme": "Dark 2026",
   "workbench.iconTheme": "vs-seti",
   "yaml.format.enable": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
