@@ -31,9 +31,10 @@ notes and what the next version is: `breaking-change` makes a major release,
 
 ## Dependency updates
 
-[Renovate][renovate] opens a pull request for each new version, and never merges
-one itself. Update the ESPHome extension in `vscode.extensions` by hand, as its
-releases aren't published where Renovate can find them.
+[Renovate][renovate] opens a pull request when a dependency is out of date, and
+moves it along to the newest version. It never merges one itself. Update the
+ESPHome extension in `vscode.extensions` by hand, as its releases aren't
+published where Renovate can find them.
 
 ## Releases
 
