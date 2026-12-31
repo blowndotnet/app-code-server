@@ -67,33 +67,10 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/code-server/vscode.extensions$/"],
-      "matchStrings": ["emilast\\.LogFileHighlighter#(?<currentValue>.+)\\s"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "emilast/vscode-logfile-highlighter"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
-      "matchStrings": ["esbenp\\.prettier-vscode#(?<currentValue>.+)\\s"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "prettier/prettier-vscode",
-      "extractVersionTemplate": "^v(?<version>.*)$"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["ESPHome\\.esphome-vscode#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "esphome/esphome-vscode",
       "versioningTemplate": "loose",
-      "extractVersionTemplate": "^v(?<version>.*)$"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
-      "matchStrings": ["blown\\.vscode-ha-config#(?<currentValue>.+)\\s"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "blowndotnet/vscode-ha-config",
       "extractVersionTemplate": "^v(?<version>.*)$"
     },
     {
@@ -107,9 +84,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": [
-        "(?<namespace>lukas-tr)\\.(?<extension>materialdesignicons-intellisense)#(?<currentValue>.+)\\s",
-        "(?<namespace>oderwat)\\.(?<extension>indent-rainbow)#(?<currentValue>.+)\\s",
-        "(?<namespace>usernamehw)\\.(?<extension>errorlens)#(?<currentValue>.+)\\s"
+        "(?<namespace>blown|emilast|esbenp|lukas-tr|oderwat|usernamehw)\\.(?<extension>[^#\\s]+)#(?<currentValue>\\S+)"
       ],
       "datasourceTemplate": "custom.open-vsx",
       "depNameTemplate": "{{{namespace}}}.{{{extension}}}",

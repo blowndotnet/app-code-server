@@ -77,11 +77,21 @@ RUN \
         \
         echo "Installing vscode extension: ${slug} by ${vendor} @ ${version} "; \
         \
-        echo "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${vendor}/vsextensions/${slug}/${version}/vspackage"; \
+        # Open VSX only has an older version of the ESPHome extension
+        if [[ "${extension}" = "ESPHome.esphome-vscode" ]]; then \
+            url="https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${vendor}/vsextensions/${slug}/${version}/vspackage"; \
+            headers=( \
+                -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.130 Safari/537.36" \
+                -H "x-market-user-id: ${uuid}" \
+            ); \
+        else \
+            url="https://open-vsx.org/api/${vendor}/${slug}/${version}/file/${extension}-${version}.vsix"; \
+            headers=(); \
+        fi; \
+        \
+        echo "${url}"; \
         curl -fJL --retry 5 -o "/tmp/${extension}-${version}.vsix" \
-            -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.130 Safari/537.36" \
-            -H "x-market-user-id: ${uuid}" \
-            "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${vendor}/vsextensions/${slug}/${version}/vspackage"; \
+            "${headers[@]}" "${url}"; \
         mkdir -p "/usr/local/lib/code-server/lib/vscode/extensions/${extension}-${version}"; \
         bsdtar --strip-components=1 -xf "/tmp/${extension}-${version}.vsix" \
                     -C "/usr/local/lib/code-server/lib/vscode/extensions/${extension}-${version}" extension \
