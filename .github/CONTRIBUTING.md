@@ -29,6 +29,12 @@ Every pull request needs a label from the first group in
 notes and what the next version is: `breaking-change` makes a major release,
 `new-feature` a minor one, and anything else a patch.
 
+## Dependency updates
+
+[Renovate][renovate] opens a pull request for each new version, and never merges
+one itself. Update the ESPHome extension in `vscode.extensions` by hand, as its
+releases aren't published where Renovate can find them.
+
 ## Releases
 
 - Every merge to `main` publishes the `edge` image and updates the draft
@@ -46,3 +52,4 @@ notes and what the next version is: `breaking-change` makes a major release,
 [github]: https://github.com/blowndotnet/app-code-server/issues
 [ha-apps]: https://github.com/blowndotnet/ha-apps
 [prs]: https://github.com/blowndotnet/app-code-server/pulls
+[renovate]: https://docs.renovatebot.com

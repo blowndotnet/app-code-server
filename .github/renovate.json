@@ -1,11 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["helpers:pinGitHubActionDigests"],
+  "forkProcessing": "enabled",
   "rebaseWhen": "behind-base-branch",
-  "dependencyDashboard": true,
+  "dependencyDashboard": { "enabled": true },
   "labels": ["dependencies", "no-stale"],
   "commitMessagePrefix": "⬆️",
   "commitMessageTopic": "{{depName}}",
+  "customDatasources": {
+    "debian": {
+      "description": "Renovate's own Debian lookup misses security updates, as their package lists have no .gz version",
+      "defaultRegistryUrlTemplate": "https://qa.debian.org/madison.php?table=debian&a=amd64,all&s=trixie,trixie-updates,trixie-security&text=on&package={{packageName}}",
+      "format": "plain",
+      "transformTemplates": [
+        "{\"releases\": [releases[$contains(version, \"|\")].{\"version\": $trim($split(version, \"|\")[1])}]}"
+      ]
+    },
+    "open-vsx": {
+      "defaultRegistryUrlTemplate": "https://open-vsx.org/api/{{packageName}}",
+      "transformTemplates": [
+        "{\"releases\": [$keys(allVersions)[$not($ in [\"latest\", \"pre-release\"])].{\"version\": $}]}"
+      ]
+    }
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -25,7 +42,7 @@
         "\\s\\s(?<package>[a-z0-9][a-z0-9-]+)=(?<currentValue>[a-z0-9-:_+~.]+)\\s+"
       ],
       "versioningTemplate": "deb",
-      "datasourceTemplate": "deb",
+      "datasourceTemplate": "custom.debian",
       "depNameTemplate": "{{{package}}}"
     },
     {
@@ -35,7 +52,7 @@
         "ARG CODE_SERVER_VERSION=[\"']?(?<currentValue>.+?)[\"']?\\s+"
       ],
       "datasourceTemplate": "github-releases",
-      "depNameTemplate": "cdr/code-server"
+      "depNameTemplate": "coder/code-server"
     },
     {
       "customType": "regex",
@@ -82,16 +99,6 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/code-server/vscode.extensions$/"],
-      "matchStrings": [
-        "lukas-tr\\.materialdesignicons-intellisense#(?<currentValue>.+)\\s"
-      ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "lukas-tr/vscode-materialdesignicons-intellisense",
-      "extractVersionTemplate": "^v(?<version>.*)$"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/code-server/vscode.extensions$/"],
       "matchStrings": ["redhat\\.vscode-yaml#(?<currentValue>.+)\\s"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "redhat-developer/vscode-yaml"
@@ -99,42 +106,27 @@
     {
       "customType": "regex",
       "managerFilePatterns": ["/code-server/vscode.extensions$/"],
-      "matchStrings": ["usernamehw\\.errorlens#(?<currentValue>.+)\\s"],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "usernamehw/vscode-error-lens",
-      "extractVersionTemplate": "^v(?<version>.*)$"
+      "matchStrings": [
+        "(?<namespace>lukas-tr)\\.(?<extension>materialdesignicons-intellisense)#(?<currentValue>.+)\\s",
+        "(?<namespace>oderwat)\\.(?<extension>indent-rainbow)#(?<currentValue>.+)\\s",
+        "(?<namespace>usernamehw)\\.(?<extension>errorlens)#(?<currentValue>.+)\\s"
+      ],
+      "datasourceTemplate": "custom.open-vsx",
+      "depNameTemplate": "{{{namespace}}}.{{{extension}}}",
+      "packageNameTemplate": "{{{namespace}}}/{{{extension}}}",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
     {
+      "description": "The debian custom datasource looks these up",
+      "matchManagers": ["dockerfile"],
       "matchDatasources": ["deb"],
-      "registryUrls": [
-        "https://deb.debian.org/debian?suite=trixie&components=main&binaryArch=amd64",
-        "https://deb.debian.org/debian?suite=trixie-updates&components=main&binaryArch=amd64",
-        "https://deb.debian.org/debian-security?suite=trixie-security&components=main&binaryArch=amd64"
-      ],
-      "automerge": true
+      "enabled": false
     },
     {
       "groupName": "App base image",
       "matchDatasources": ["docker"]
-    },
-    {
-      "groupName": "App base image",
-      "matchDatasources": ["docker"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
-    },
-    {
-      "matchDatasources": ["github-releases"],
-      "matchDepNames": ["coder/code-server"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
-    },
-    {
-      "matchDatasources": ["github-releases"],
-      "matchDepNames": ["home-assistant/cli"],
-      "automerge": true
     },
     {
       "matchManagers": ["pip_requirements"],
@@ -146,19 +138,9 @@
       "rangeStrategy": "pin"
     },
     {
-      "matchManagers": ["pip_requirements"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
-    },
-    {
       "matchManagers": ["github-actions"],
       "addLabels": ["github_actions"],
       "rangeStrategy": "pin"
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "automerge": true
     }
   ]
 }
