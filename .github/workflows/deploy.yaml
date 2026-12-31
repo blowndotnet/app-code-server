@@ -128,7 +128,9 @@ jobs:
       - name: 🧪 Test the pushed image
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
-        run: bash .github/scripts/test-image.sh "${IMAGE}@${DIGEST}"
+        run: |
+          bash .github/scripts/retry.sh docker pull --quiet "${IMAGE}@${DIGEST}"
+          bash .github/scripts/test-image.sh "${IMAGE}@${DIGEST}"
       - name: ℹ️ Save the digest
         env:
           ARCH: ${{ matrix.arch }}
@@ -202,4 +204,5 @@ jobs:
             tags+=(--tag "${IMAGE}:${CHANNEL}")
           fi
           docker buildx imagetools create "${tags[@]}" "${sources[@]}"
-          docker buildx imagetools inspect "${IMAGE}:${VERSION}"
+          bash .github/scripts/retry.sh \
+            docker buildx imagetools inspect "${IMAGE}:${VERSION}"
