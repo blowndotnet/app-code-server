@@ -104,7 +104,7 @@ SOFTWARE.
 [issue]: https://github.com/blowndotnet/app-code-server/issues
 [jlusky]: https://github.com/jlusky
 [license-shield]: https://img.shields.io/github/license/blowndotnet/app-code-server.svg
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
+[maintenance-shield]: https://img.shields.io/badge/maintained-yes-brightgreen.svg
 [project-stage-shield]: https://img.shields.io/badge/project%20stage-production%20ready-brightgreen.svg
 [reddit]: https://reddit.com/r/homeassistant
 [repository-badge]: https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg
