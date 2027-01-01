@@ -77,7 +77,7 @@ RUN \
         \
         echo "Installing vscode extension: ${slug} by ${vendor} @ ${version} "; \
         \
-        # Open VSX only has an older version of the ESPHome extension
+        # There is no official release on Open VSX
         if [[ "${extension}" = "ESPHome.esphome-vscode" ]]; then \
             url="https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${vendor}/vsextensions/${slug}/${version}/vspackage"; \
             headers=( \
