@@ -206,3 +206,26 @@ jobs:
           docker buildx imagetools create "${tags[@]}" "${sources[@]}"
           bash .github/scripts/retry.sh \
             docker buildx imagetools inspect "${IMAGE}:${VERSION}"
+
+  # Offers the new version in Home Assistant right away. The app repository also
+  # checks on a schedule, so this only saves time.
+  update-apps:
+    name: Start the app updater
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: 🚀 Start the updater in ha-apps
+        env:
+          GH_TOKEN: ${{ secrets.HA_APPS_TOKEN }}
+        run: |
+          if [[ -z "${GH_TOKEN}" ]]; then
+            echo "::notice::HA_APPS_TOKEN isn't set, so the app repository updates on its schedule"
+            exit 0
+          fi
+          if ! gh api --silent --method POST --raw-field ref=main \
+            repos/blowndotnet/ha-apps/actions/workflows/update.yaml/dispatches; then
+            echo "::error::The image is published, but the updater didn't start. Check whether HA_APPS_TOKEN has expired."
+            exit 1
+          fi
