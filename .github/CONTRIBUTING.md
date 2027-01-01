@@ -42,9 +42,13 @@ published where Renovate can find them.
   release.
 - To release, review the draft on the releases page and publish it. The Deploy
   workflow then publishes the image for that version, and as `latest`.
-- The [app repository][ha-apps] checks for new versions every hour and opens a
-  pull request there. Merging it offers the update in Home Assistant. Rebuilding
-  the image of an existing release doesn't, so publish a new version instead.
+- The Deploy workflow then starts the updater in the [app repository][ha-apps],
+  which commits the new version there. That offers the update in Home Assistant,
+  without another approval. Rebuilding the image of an existing release doesn't,
+  so publish a new version instead.
+- Starting the updater needs the `HA_APPS_TOKEN` secret, a fine-grained token
+  that only has read and write access to Actions in `ha-apps`. Without it, the
+  updater finds new versions on its own schedule, which can take hours.
 - For a beta, use a tag like `v8.1.0-beta.1` and mark the release as a
   pre-release. Its image is also published as `beta`.
 - Publishing or re-running an older release publishes only its version. `latest`
